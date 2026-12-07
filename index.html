@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basil Ali Khan — Applied AI Engineer</title>
-<meta name="description" content="Applied AI Engineer building LLM agents for regulated fintech. Case studies: AI troubleshooting platform for banks, ATM incident RCA agent, AIOps Copilot, CLARITY (SemEval-2026), ProposalGuard.">
+<meta name="description" content="Applied AI Engineer building LLM agents for regulated fintech. Case studies: an on-prem agent platform for enterprises and fintech that grew out of an award-winning final-year project, CLARITY (SemEval-2026), ProposalGuard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -135,8 +135,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section class="hero">
   <div class="eyebrow">Applied AI Engineer · Karachi</div>
-  <h1>I build LLM agents that do real work in regulated fintech, and I measure whether they do.</h1>
-  <p class="lede">AI Engineer at TPS Worldwide, building AI troubleshooting and automation for banks. Published NLP researcher (SemEval-2026). Below are the projects I'm proudest of: what the problem was, what I built, and what the numbers said.</p>
+  <h1>I build LLM agents that do real work inside large enterprises and regulated fintech, and I measure whether they do.</h1>
+  <p class="lede">AI Engineer at TPS Worldwide, building an on-prem agent platform that lets large enterprises and fintechs run their own AI troubleshooting. Published NLP researcher (SemEval-2026). Below are the projects I'm proudest of: what the problem was, what I built, and what the numbers said.</p>
   <div class="links">
     <a class="btn primary" href="resume.pdf">Résumé (PDF)</a>
     <a class="btn" href="mailto:khanbasil2002@gmail.com">khanbasil2002@gmail.com</a>
@@ -145,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 
   <div class="stats">
-    <div class="stat"><b>~75 s</b><span>per bank transaction investigation, down from 30–60 min by hand</span></div>
+    <div class="stat"><b>~75 s</b><span>per transaction investigation, down from 30–60 min by hand</span></div>
     <div class="stat"><b>$2+ → $0.12</b><span>LLM cost on the costliest incident tickets after two fixes</span></div>
     <div class="stat"><b>99.4%</b><span>faster incident RCA in the award-winning first version</span></div>
     <div class="stat"><b>0.81 F1</b><span>macro-F1, SemEval-2026 question-evasion detection</span></div>
@@ -159,14 +159,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <article class="case">
   <div class="case-head">
     <div>
-      <h3>From final-year project to product: AI troubleshooting for banks</h3>
+      <h3>From final-year project to product: an on-prem agent platform for enterprises</h3>
       <p class="meta">Habib University × TPS Worldwide · Sep 2025 – present</p>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill award">Best External FYP Award</span><span class="pill dev">In in-house testing</span></div>
   </div>
 
   <h4>Problem</h4>
-  <p>When an ATM or payment transaction fails, a support engineer has to dig through huge log files, screenshots, metrics and traces, and often the code, to find out why. That takes 30–60 minutes per case. The data is sensitive, each bank must only ever see its own data, and the bank's compliance rules come before anything else.</p>
+  <p>When something breaks in a large production system, such as an ATM transaction, a payment or a microservice, an engineer has to dig through huge log files, screenshots, metrics and traces, and often the code, to find out why. That takes 30–60 minutes per case. Large enterprises, and fintechs above all, want AI help with this <em>inside their own walls</em>: their own models, data, rules and knowledge, run on-prem, with each organisation only ever seeing its own data.</p>
 
   <h4>How it evolved</h4>
   <ol class="steps">
@@ -174,10 +174,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <strong>AIOps Copilot.</strong> An event-driven LangGraph multi-agent system (log-mining, anomaly-detection and database agents) that finds and analyses ATM incident failures, plus a self-healing workflow that drafts fix pull requests through GitHub Copilot. It was graded on 26 real production tickets with an LLM-as-a-Judge rubric.
       <div class="metric"><div>99.4% faster RCA turnaround</div><div>99% lower compute cost per query</div><div>avg 3.5/5 judge score</div></div>
       <span class="step-note">Best External FYP Award · showcased at ITCN Asia · pitched at the P@SHA ICT Awards</span></li>
-    <li><span class="step-k">2026 · Product for a UK banking client</span>
+    <li><span class="step-k">2026 · Product for a UK fintech client</span>
       <strong>ATM incident root-cause agent.</strong> I hardened it for a real client: DRAIN3 log templating, OCR on screenshots, past-case search in Qdrant, a code agent, full Langfuse tracing, and a GDPR-compliant deployment design in the client's Azure UK South tenant. Then I made it cheap enough to run on every ticket (see below).</li>
     <li><span class="step-k">2026 · Multi-tenant platform, one of three developers</span>
-      <strong>One product for any bank.</strong> I re-architected it so any bank can use it. A single investigating agent now calls the earlier log analysis and code brief as tools, and the same product also serves TPS's PlatformX banking products and a client-facing "Ask AI" view.</li>
+      <strong>A generic platform for any enterprise.</strong> I re-architected it into a self-serve, multi-organisation product that runs on-prem or in the cloud. Each organisation gets <em>its own agent harness</em> (its own models, connectors, skills and rules) and <em>its own knowledge factory</em>, which turns documents, past investigations and feedback into reusable knowledge. A single investigating agent calls the earlier log analysis and code brief as tools. Fintech is still a first-class use case, including TPS's own PlatformX products.</li>
   </ol>
 
   <h4>What the platform does today</h4>
@@ -186,7 +186,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <li><strong>Connectors:</strong> Grafana (logs, traces, metrics, alerts), Jira, GitHub and Azure DevOps (code, commits, PRs, builds).</li>
     <li><strong>Automation:</strong> a new Jira ticket or a firing Grafana alert starts an investigation on its own, with rules, daily caps and dedupe. A person reviews the draft root-cause analysis before it is posted back to the ticket or emailed as a PDF.</li>
     <li><strong>Safety:</strong> a cheap classifier call sorts each message first (incident, small talk, off-topic, abusive), so only real incidents reach the agent. Org-defined PII masking runs on every way data comes in, and tenant scope comes only from the verified login token, never from chat text.</li>
-    <li><strong>Multi-tenant product plumbing:</strong> a Keycloak realm per organisation, bring-your-own OpenAI/Anthropic key routed through a LiteLLM gateway (so cost tracking still works), and Helm + Argo CD deploys to Kubernetes.</li>
+    <li><strong>Harness per organisation:</strong> three layers of agent skills (platform, organisation, personal) with versioning and a rule that a skill can never grant a tool the user doesn't already have, plus bring-your-own OpenAI/Anthropic keys routed through a LiteLLM gateway (so cost tracking still works).</li>
+    <li><strong>Knowledge factory:</strong> a knowledge base that takes uploaded documents, and a learning agent that groups user feedback and the gaps the agent flags each night, then drafts knowledge or skill fixes. Nothing changes without human approval.</li>
+    <li><strong>Enterprise plumbing:</strong> a Keycloak realm per organisation, roles from directory groups, and deployment on-prem or on Kubernetes via Helm + Argo CD.</li>
   </ul>
 
   <figure>
@@ -294,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
   <div class="mini">
     <h3>Log management portal</h3>
-    <p>Lets teams onboard a new banking product's logs with automatic format detection, instead of code changes and CLI commands.</p>
+    <p>Lets teams onboard a new product's logs with automatic format detection, instead of code changes and CLI commands.</p>
     <div class="metric"><div>half a day → under 2 minutes</div></div>
   </div>
   <div class="mini">
@@ -306,8 +308,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section id="about" class="about">
 <h2>About</h2>
-<p>I'm <strong>Basil</strong>, an AI Engineer at <strong>TPS Worldwide</strong>, which builds payment infrastructure for banks. I studied Computer Science at <strong>Habib University</strong> (CGPA 3.83, minor in Philosophy) and graduated in May 2026.</p>
-<p>What I care about: agents that are <strong>cheap enough to run on every ticket</strong>, <strong>safe enough for a bank's compliance team</strong>, and <strong>honest when they don't know</strong>. Outside work I run a small apparel brand that ships to six countries, which taught me more about product and customers than any course.</p>
+<p>I'm <strong>Basil</strong>, an AI Engineer at <strong>TPS Worldwide</strong>, a fintech infrastructure company. I studied Computer Science at <strong>Habib University</strong> (CGPA 3.83, minor in Philosophy) and graduated in May 2026.</p>
+<p>What I care about: agents that are <strong>cheap enough to run on every ticket</strong>, <strong>safe enough for an enterprise compliance team</strong>, and <strong>honest when they don't know</strong>. Outside work I run a small apparel brand that ships to six countries, which taught me more about product and customers than any course.</p>
 <div class="links" style="margin-top:18px">
   <a class="btn primary" href="mailto:khanbasil2002@gmail.com">Get in touch</a>
   <a class="btn" href="resume.pdf">Résumé (PDF)</a>
