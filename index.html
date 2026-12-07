@@ -87,6 +87,12 @@ figcaption{font-size:13px;color:var(--faint);margin-top:8px}
 .d-s{fill:var(--d-sub);font:400 11.5px Inter,sans-serif}
 .d-l{stroke:var(--d-sub);stroke-width:1.3;fill:none}
 .d-lbl{fill:var(--d-sub);font:500 10.5px "JetBrains Mono",monospace}
+.steps{list-style:none;margin:6px 0 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.steps li{position:relative;margin:0 0 18px}
+.steps li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.step-k{display:block;font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--accent);margin-bottom:3px}
+.step-note{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.steps .metric{margin:10px 0 0}
 .photo{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--faint);font-size:14px;text-align:center;margin-top:16px}
 .photo img{width:100%;border-radius:10px;display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -140,8 +146,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="stats">
     <div class="stat"><b>~75 s</b><span>per bank transaction investigation, down from 30–60 min by hand</span></div>
-    <div class="stat"><b>$2+ → $0.12</b><span>LLM cost per incident ticket after two pipeline fixes</span></div>
-    <div class="stat"><b>99.4%</b><span>faster incident RCA (award-winning final-year project)</span></div>
+    <div class="stat"><b>$2+ → $0.12</b><span>LLM cost on the costliest incident tickets after two fixes</span></div>
+    <div class="stat"><b>99.4%</b><span>faster incident RCA in the award-winning first version</span></div>
     <div class="stat"><b>0.81 F1</b><span>macro-F1, SemEval-2026 question-evasion detection</span></div>
   </div>
 </section>
@@ -153,16 +159,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <article class="case">
   <div class="case-head">
     <div>
-      <h3>AI troubleshooting platform for banks</h3>
-      <p class="meta">TPS Worldwide · 2026 · one of three developers</p>
+      <h3>From final-year project to product: AI troubleshooting for banks</h3>
+      <p class="meta">Habib University × TPS Worldwide · Sep 2025 – present</p>
     </div>
-    <span class="pill dev">In in-house testing</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill award">Best External FYP Award</span><span class="pill dev">In in-house testing</span></div>
   </div>
 
   <h4>Problem</h4>
-  <p>When a bank's payment transaction fails, a support engineer has to dig through logs, metrics and traces in Grafana, and often the code, to find out why. That takes 30–60 minutes per case. The data is sensitive, each bank must only ever see its own data, and the bank's compliance rules come before anything else.</p>
+  <p>When an ATM or payment transaction fails, a support engineer has to dig through huge log files, screenshots, metrics and traces, and often the code, to find out why. That takes 30–60 minutes per case. The data is sensitive, each bank must only ever see its own data, and the bank's compliance rules come before anything else.</p>
 
-  <h4>What I built</h4>
+  <h4>How it evolved</h4>
+  <ol class="steps">
+    <li><span class="step-k">2025–26 · Final-year project, team of four</span>
+      <strong>AIOps Copilot.</strong> An event-driven LangGraph multi-agent system (log-mining, anomaly-detection and database agents) that finds and analyses ATM incident failures, plus a self-healing workflow that drafts fix pull requests through GitHub Copilot. It was graded on 26 real production tickets with an LLM-as-a-Judge rubric.
+      <div class="metric"><div>99.4% faster RCA turnaround</div><div>99% lower compute cost per query</div><div>avg 3.5/5 judge score</div></div>
+      <span class="step-note">Best External FYP Award · showcased at ITCN Asia · pitched at the P@SHA ICT Awards</span></li>
+    <li><span class="step-k">2026 · Product for a UK banking client</span>
+      <strong>ATM incident root-cause agent.</strong> I hardened it for a real client: DRAIN3 log templating, OCR on screenshots, past-case search in Qdrant, a code agent, full Langfuse tracing, and a GDPR-compliant deployment design in the client's Azure UK South tenant. Then I made it cheap enough to run on every ticket (see below).</li>
+    <li><span class="step-k">2026 · Multi-tenant platform, one of three developers</span>
+      <strong>One product for any bank.</strong> I re-architected it so any bank can use it. A single investigating agent now calls the earlier log analysis and code brief as tools, and the same product also serves TPS's PlatformX banking products and a client-facing "Ask AI" view.</li>
+  </ol>
+
+  <h4>What the platform does today</h4>
   <ul>
     <li><strong>An investigating agent</strong> that answers "why did this transaction fail?" by calling tools. Each tool goes through a <em>read-only connector</em> that pseudonymises data before the model sees it.</li>
     <li><strong>Connectors:</strong> Grafana (logs, traces, metrics, alerts), Jira, GitHub and Azure DevOps (code, commits, PRs, builds).</li>
@@ -209,29 +227,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <figcaption>Every way in passes a guardrail. Every tool is read-only. The only writes are human-confirmed actions.</figcaption>
   </figure>
 
-  <h4>How I measured it</h4>
-  <p>Usage dashboards count <em>investigations</em> rather than chat messages, since one investigation can take many messages. LLM cost is metered per run, straight from the gateway. Every model call and tool call is traced. When the RCA "confidence score" turned out to be unreliable, I removed it instead of showing users a number that looked precise but wasn't.</p>
-  <div class="metric"><div>~75 s mean per investigation (vs 30–60 min manual)</div></div>
-
-  <div class="lesson"><strong>Lesson: agents need budgets.</strong> One real ticket with no logs sent the code sub-agent into a 109-step loop that burned the full 2.5M-token cap and still failed. I capped the code sub-agent at half of each run's token budget. The same ticket now finishes in 17 steps with an honest "not enough evidence" answer.</div>
-
-  <div class="stack"><code>Python</code><code>FastAPI</code><code>Deep Agents</code><code>LiteLLM</code><code>Keycloak</code><code>PostgreSQL</code><code>Qdrant</code><code>Next.js</code><code>Kubernetes</code><code>Helm</code><code>Argo CD</code><code>OpenInference tracing</code></div>
-</article>
-
-<!-- 2. RCA agent -->
-<article class="case">
-  <div class="case-head">
-    <div>
-      <h3>ATM incident root-cause agent</h3>
-      <p class="meta">TPS Worldwide · for a UK banking client · 2026</p>
-    </div>
-    <span class="pill dev">In development</span>
-  </div>
-  <h4>Problem</h4>
-  <p>ATM support tickets arrive with huge log files and screenshots. Finding the root cause by hand is slow, and the first version of the agent was too expensive to run on every ticket.</p>
-  <h4>What I built</h4>
-  <p>A LangGraph multi-agent pipeline. It turns raw logs into templates with DRAIN3, finds anomalous lines, reads screenshots with OCR, searches past cases in Qdrant, and hands off to a code agent. Every step is traced in Langfuse. It is designed to run inside the client's Azure UK South tenant for GDPR.</p>
-  <figure>
+  <h4>Making it cheap enough to run on every ticket</h4>
+  <p>The client version worked but was too expensive to run on every ticket. Two fixes:</p>
+  <figure style="margin-top:4px">
     <div class="diagram">
     <svg viewBox="0 0 760 130" role="img" aria-label="Pipeline: ticket logs and screenshots go through DRAIN3 templating and OCR, anomalies are deduplicated, analysed once each by the LLM, and a code agent with file-based memory produces the RCA.">
       <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-sub)"/></marker></defs>
@@ -244,28 +242,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </svg>
     </div>
   </figure>
-  <h4>Two cost fixes</h4>
   <ul>
     <li><strong>① Deduplicate anomalies.</strong> Many transactions fail with the <em>same</em> anomalous log lines. I normalised each anomaly into a signature, so the LLM analyses each pattern once instead of once per transaction.</li>
     <li><strong>② File-based tool memory.</strong> The code agent was pasting every earlier tool result back into its prompt, so the context (and the bill) grew with every step. Now each result is written to a file, and the agent gets search/read tools to pull back only what it needs.</li>
   </ul>
   <div class="metric"><div>Validated on 30 real tickets at $0.73/ticket</div><div>$2+ → ~$0.12 on the most expensive tickets after both fixes</div></div>
-  <div class="stack"><code>LangGraph</code><code>DRAIN3</code><code>RapidOCR</code><code>Qdrant</code><code>Langfuse</code><code>Azure UK South</code></div>
+
+  <h4>How I measured it</h4>
+  <p>Usage dashboards count <em>investigations</em> rather than chat messages, since one investigation can take many messages. LLM cost is metered per run, straight from the gateway. Every model call and tool call is traced. When the RCA "confidence score" turned out to be unreliable, I removed it instead of showing users a number that looked precise but wasn't.</p>
+  <div class="metric"><div>~75 s mean per investigation (vs 30–60 min manual)</div></div>
+
+  <div class="lesson"><strong>Lesson: agents need budgets.</strong> One real ticket with no logs sent the code sub-agent into a 109-step loop that burned the full 2.5M-token cap and still failed. I capped the code sub-agent at half of each run's token budget. The same ticket now finishes in 17 steps with an honest "not enough evidence" answer.</div>
+
+  <div class="stack"><code>Python</code><code>FastAPI</code><code>LangGraph</code><code>Deep Agents</code><code>DRAIN3</code><code>RapidOCR</code><code>Langfuse</code><code>LiteLLM</code><code>Keycloak</code><code>PostgreSQL</code><code>Qdrant</code><code>Next.js</code><code>Kubernetes</code><code>Helm</code><code>Argo CD</code><code>OpenInference tracing</code></div>
 </article>
 
-<!-- 3. FYP -->
-<article class="case">
-  <div class="case-head">
-    <div>
-      <h3>AIOps Copilot: autonomous incident triage</h3>
-      <p class="meta">Final-year project with TPS Worldwide · Sep 2025 – May 2026 · team of four</p>
-    </div>
-    <span class="pill award">Best External FYP Award</span>
-  </div>
-  <p>An event-driven LangGraph multi-agent system (log-mining, anomaly-detection and database agents) that finds and analyses ATM incident failures, plus a self-healing workflow that drafts and submits fix pull requests through GitHub Copilot. It was graded against real production tickets with an LLM-as-a-Judge rubric.</p>
-  <div class="metric"><div>99.4% faster RCA turnaround</div><div>99% lower compute cost per query</div><div>26 real tickets · avg 3.5/5 judge score</div></div>
-  <p class="meta" style="margin-top:12px">Showcased at ITCN Asia; pitched at the P@SHA ICT Awards.</p>
-</article>
+
 
 <!-- 4 + 5 side by side -->
 <div class="grid2">
