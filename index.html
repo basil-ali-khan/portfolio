@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basil Ali Khan — Applied AI Engineer</title>
+<meta name="description" content="Applied AI Engineer building LLM agents for regulated fintech. Case studies: AI troubleshooting platform for banks, ATM incident RCA agent, AIOps Copilot, CLARITY (SemEval-2026), ProposalGuard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456d6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EBK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fbfbf9; --surface:#ffffff; --ink:#16181d; --muted:#5b616e; --faint:#8a909c;
+  --line:#e4e5e9; --accent:#2456d6; --accent-soft:#e8eefc; --good:#13795b; --good-soft:#e3f4ec;
+  --warn:#9a5b00; --warn-soft:#fbf0dc; --code:#f2f3f5;
+  --d-box:#ffffff; --d-stroke:#c9ccd3; --d-text:#16181d; --d-sub:#5b616e; --d-acc:#2456d6; --d-acc-fill:#eef3fd; --d-good:#13795b; --d-good-fill:#e9f6f0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --surface:#161920; --ink:#e8eaee; --muted:#a3a9b5; --faint:#767d8a;
+    --line:#262a33; --accent:#7ea2ff; --accent-soft:#1a2440; --good:#5fd1a4; --good-soft:#13271f;
+    --warn:#f0b35a; --warn-soft:#2a2112; --code:#1d2129;
+    --d-box:#181b22; --d-stroke:#3a3f4b; --d-text:#e8eaee; --d-sub:#a3a9b5; --d-acc:#7ea2ff; --d-acc-fill:#1a2440; --d-good:#5fd1a4; --d-good-fill:#13271f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#161920; --ink:#e8eaee; --muted:#a3a9b5; --faint:#767d8a;
+  --line:#262a33; --accent:#7ea2ff; --accent-soft:#1a2440; --good:#5fd1a4; --good-soft:#13271f;
+  --warn:#f0b35a; --warn-soft:#2a2112; --code:#1d2129;
+  --d-box:#181b22; --d-stroke:#3a3f4b; --d-text:#e8eaee; --d-sub:#a3a9b5; --d-acc:#7ea2ff; --d-acc-fill:#1a2440; --d-good:#5fd1a4; --d-good-fill:#13271f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-weight:600;color:var(--ink)}
+nav a{color:var(--muted);font-size:14px;margin-left:18px}
+nav a:hover{color:var(--ink);text-decoration:none}
+.hero{padding:72px 0 40px}
+.eyebrow{font:500 13px/1 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.02em;text-transform:uppercase}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 16px;font-weight:700}
+.lede{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 26px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0f1115}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1115}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted);line-height:1.4;display:block;margin-top:4px}
+section{padding:36px 0}
+h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 20px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:22px}
+.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.case h3{font-size:22px;letter-spacing:-.015em;margin:0;line-height:1.3}
+.meta{font-size:14px;color:var(--muted);margin:4px 0 0}
+.pill{font:500 12px/1 Inter,sans-serif;padding:6px 9px;border-radius:99px;white-space:nowrap}
+.pill.dev{background:var(--warn-soft);color:var(--warn)}
+.pill.done{background:var(--good-soft);color:var(--good)}
+.pill.award{background:var(--accent-soft);color:var(--accent)}
+.case h4{font-size:13px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px}
+.case p{margin:0 0 10px}
+.case ul{margin:0;padding-left:20px}
+.case li{margin:4px 0}
+.metric{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.metric div{background:var(--good-soft);color:var(--good);border-radius:9px;padding:8px 12px;font-size:14px;font-weight:500}
+.lesson{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:8px;font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.stack code{font:12.5px/1 "JetBrains Mono",monospace;background:var(--code);color:var(--muted);padding:6px 8px;border-radius:6px}
+.case .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+figure{margin:20px 0 6px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--faint);margin-top:8px}
+.diagram{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.diagram svg{min-width:620px}
+.d-box{fill:var(--d-box);stroke:var(--d-stroke);stroke-width:1.2}
+.d-acc{fill:var(--d-acc-fill);stroke:var(--d-acc);stroke-width:1.4}
+.d-good{fill:var(--d-good-fill);stroke:var(--d-good);stroke-width:1.4}
+.d-t{fill:var(--d-text);font:600 13px Inter,sans-serif}
+.d-s{fill:var(--d-sub);font:400 11.5px Inter,sans-serif}
+.d-l{stroke:var(--d-sub);stroke-width:1.3;fill:none}
+.d-lbl{fill:var(--d-sub);font:500 10.5px "JetBrains Mono",monospace}
+.photo{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--faint);font-size:14px;text-align:center;margin-top:16px}
+.photo img{width:100%;border-radius:10px;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mini h3{font-size:16px;margin:0 0 6px}
+.mini p{margin:0;color:var(--muted);font-size:14.5px}
+.mini .metric div{font-size:13px;padding:6px 10px}
+.about p{max-width:680px;color:var(--muted)}
+.about p strong{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.theme-toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 9px;font:13px Inter,sans-serif;cursor:pointer;margin-left:16px}
+@media (max-width:720px){
+  h1{font-size:34px}
+  .lede{font-size:17px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .case{padding:20px}
+  nav a.hide-sm{display:none}
+  nav a{margin-left:12px}
+  .hero{padding:48px 0 28px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Basil Ali Khan</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#more" class="hide-sm">More</a>
+      <a href="#about">About</a>
+      <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">Applied AI Engineer · Karachi</div>
+  <h1>I build LLM agents that do real work in regulated fintech, and I measure whether they do.</h1>
+  <p class="lede">AI Engineer at TPS Worldwide, building AI troubleshooting and automation for banks. Published NLP researcher (SemEval-2026). Below are the projects I'm proudest of: what the problem was, what I built, and what the numbers said.</p>
+  <div class="links">
+    <a class="btn primary" href="resume.pdf">Résumé (PDF)</a>
+    <a class="btn" href="mailto:khanbasil2002@gmail.com">khanbasil2002@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/basil-khan-b679a21b0/">LinkedIn</a>
+    <a class="btn" href="https://github.com/basil-ali-khan">GitHub</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>~75 s</b><span>per bank transaction investigation, down from 30–60 min by hand</span></div>
+    <div class="stat"><b>$2+ → $0.12</b><span>LLM cost per incident ticket after two pipeline fixes</span></div>
+    <div class="stat"><b>99.4%</b><span>faster incident RCA (award-winning final-year project)</span></div>
+    <div class="stat"><b>0.81 F1</b><span>macro-F1, SemEval-2026 question-evasion detection</span></div>
+  </div>
+</section>
+
+<section id="work">
+<h2>Selected work</h2>
+
+<!-- 1. Troubleshooting platform -->
+<article class="case">
+  <div class="case-head">
+    <div>
+      <h3>AI troubleshooting platform for banks</h3>
+      <p class="meta">TPS Worldwide · 2026 · one of three developers</p>
+    </div>
+    <span class="pill dev">In in-house testing</span>
+  </div>
+
+  <h4>Problem</h4>
+  <p>When a bank's payment transaction fails, a support engineer has to dig through logs, metrics and traces in Grafana, and often the code, to find out why. That takes 30–60 minutes per case. The data is sensitive, each bank must only ever see its own data, and the bank's compliance rules come before anything else.</p>
+
+  <h4>What I built</h4>
+  <ul>
+    <li><strong>An investigating agent</strong> that answers "why did this transaction fail?" by calling tools. Each tool goes through a <em>read-only connector</em> that pseudonymises data before the model sees it.</li>
+    <li><strong>Connectors:</strong> Grafana (logs, traces, metrics, alerts), Jira, GitHub and Azure DevOps (code, commits, PRs, builds).</li>
+    <li><strong>Automation:</strong> a new Jira ticket or a firing Grafana alert starts an investigation on its own, with rules, daily caps and dedupe. A person reviews the draft root-cause analysis before it is posted back to the ticket or emailed as a PDF.</li>
+    <li><strong>Safety:</strong> a cheap classifier call sorts each message first (incident, small talk, off-topic, abusive), so only real incidents reach the agent. Org-defined PII masking runs on every way data comes in, and tenant scope comes only from the verified login token, never from chat text.</li>
+    <li><strong>Multi-tenant product plumbing:</strong> a Keycloak realm per organisation, bring-your-own OpenAI/Anthropic key routed through a LiteLLM gateway (so cost tracking still works), and Helm + Argo CD deploys to Kubernetes.</li>
+  </ul>
+
+  <figure>
+    <div class="diagram">
+    <svg viewBox="0 0 760 300" role="img" aria-label="Architecture: chat, Jira tickets and Grafana alerts pass a guardrail into the investigating agent, which calls read-only connectors through a LiteLLM gateway and produces a draft RCA that a person reviews.">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-sub)"/></marker></defs>
+      <!-- inputs -->
+      <rect class="d-box" x="10" y="30" width="130" height="44" rx="8"/><text class="d-t" x="75" y="57" text-anchor="middle">Engineer chat</text>
+      <rect class="d-box" x="10" y="98" width="130" height="44" rx="8"/><text class="d-t" x="75" y="125" text-anchor="middle">Jira ticket</text>
+      <rect class="d-box" x="10" y="166" width="130" height="44" rx="8"/><text class="d-t" x="75" y="193" text-anchor="middle">Grafana alert</text>
+      <text class="d-lbl" x="75" y="18" text-anchor="middle">TRIGGERS</text>
+      <!-- guardrail -->
+      <rect class="d-box" x="180" y="88" width="120" height="64" rx="8"/><text class="d-t" x="240" y="115" text-anchor="middle">Guardrail</text><text class="d-s" x="240" y="133" text-anchor="middle">incident? masking</text>
+      <path class="d-l" d="M140 52 C160 52 160 110 178 112" marker-end="url(#a1)"/>
+      <path class="d-l" d="M140 120 L178 120" marker-end="url(#a1)"/>
+      <path class="d-l" d="M140 188 C160 188 160 130 178 128" marker-end="url(#a1)"/>
+      <!-- agent -->
+      <rect class="d-acc" x="340" y="78" width="160" height="84" rx="10"/><text class="d-t" x="420" y="110" text-anchor="middle">Investigating agent</text><text class="d-s" x="420" y="128" text-anchor="middle">Deep Agents · skills</text><text class="d-s" x="420" y="144" text-anchor="middle">token + step caps</text>
+      <path class="d-l" d="M300 120 L338 120" marker-end="url(#a1)"/>
+      <!-- gateway -->
+      <rect class="d-box" x="340" y="208" width="160" height="44" rx="8"/><text class="d-t" x="420" y="228" text-anchor="middle">LiteLLM gateway</text><text class="d-s" x="420" y="244" text-anchor="middle">keys · cost · traces</text>
+      <path class="d-l" d="M420 162 L420 206" marker-end="url(#a1)"/>
+      <!-- connectors -->
+      <text class="d-lbl" x="635" y="18" text-anchor="middle">READ-ONLY CONNECTORS</text>
+      <rect class="d-box" x="550" y="30" width="170" height="36" rx="8"/><text class="d-t" x="635" y="53" text-anchor="middle">Grafana</text>
+      <rect class="d-box" x="550" y="74" width="170" height="36" rx="8"/><text class="d-t" x="635" y="97" text-anchor="middle">GitHub · Azure DevOps</text>
+      <rect class="d-box" x="550" y="118" width="170" height="36" rx="8"/><text class="d-t" x="635" y="141" text-anchor="middle">Knowledge base</text>
+      <rect class="d-box" x="550" y="162" width="170" height="36" rx="8"/><text class="d-t" x="635" y="185" text-anchor="middle">Jira</text>
+      <path class="d-l" d="M500 108 L548 50" marker-end="url(#a1)"/>
+      <path class="d-l" d="M500 114 L548 92" marker-end="url(#a1)"/>
+      <path class="d-l" d="M500 124 L548 136" marker-end="url(#a1)"/>
+      <path class="d-l" d="M500 132 L548 178" marker-end="url(#a1)"/>
+      <!-- output -->
+      <rect class="d-good" x="550" y="222" width="190" height="56" rx="10"/><text class="d-t" x="645" y="246" text-anchor="middle">Draft RCA → person reviews</text><text class="d-s" x="645" y="264" text-anchor="middle">post to Jira · email PDF</text>
+      <path class="d-l" d="M500 150 C530 170 520 240 548 246" marker-end="url(#a1)"/>
+    </svg>
+    </div>
+    <figcaption>Every way in passes a guardrail. Every tool is read-only. The only writes are human-confirmed actions.</figcaption>
+  </figure>
+
+  <h4>How I measured it</h4>
+  <p>Usage dashboards count <em>investigations</em> rather than chat messages, since one investigation can take many messages. LLM cost is metered per run, straight from the gateway. Every model call and tool call is traced. When the RCA "confidence score" turned out to be unreliable, I removed it instead of showing users a number that looked precise but wasn't.</p>
+  <div class="metric"><div>~75 s mean per investigation (vs 30–60 min manual)</div></div>
+
+  <div class="lesson"><strong>Lesson: agents need budgets.</strong> One real ticket with no logs sent the code sub-agent into a 109-step loop that burned the full 2.5M-token cap and still failed. I capped the code sub-agent at half of each run's token budget. The same ticket now finishes in 17 steps with an honest "not enough evidence" answer.</div>
+
+  <div class="stack"><code>Python</code><code>FastAPI</code><code>Deep Agents</code><code>LiteLLM</code><code>Keycloak</code><code>PostgreSQL</code><code>Qdrant</code><code>Next.js</code><code>Kubernetes</code><code>Helm</code><code>Argo CD</code><code>OpenInference tracing</code></div>
+</article>
+
+<!-- 2. RCA agent -->
+<article class="case">
+  <div class="case-head">
+    <div>
+      <h3>ATM incident root-cause agent</h3>
+      <p class="meta">TPS Worldwide · for a UK banking client · 2026</p>
+    </div>
+    <span class="pill dev">In development</span>
+  </div>
+  <h4>Problem</h4>
+  <p>ATM support tickets arrive with huge log files and screenshots. Finding the root cause by hand is slow, and the first version of the agent was too expensive to run on every ticket.</p>
+  <h4>What I built</h4>
+  <p>A LangGraph multi-agent pipeline. It turns raw logs into templates with DRAIN3, finds anomalous lines, reads screenshots with OCR, searches past cases in Qdrant, and hands off to a code agent. Every step is traced in Langfuse. It is designed to run inside the client's Azure UK South tenant for GDPR.</p>
+  <figure>
+    <div class="diagram">
+    <svg viewBox="0 0 760 130" role="img" aria-label="Pipeline: ticket logs and screenshots go through DRAIN3 templating and OCR, anomalies are deduplicated, analysed once each by the LLM, and a code agent with file-based memory produces the RCA.">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-sub)"/></marker></defs>
+      <rect class="d-box" x="8" y="38" width="120" height="54" rx="8"/><text class="d-t" x="68" y="62" text-anchor="middle">Ticket</text><text class="d-s" x="68" y="79" text-anchor="middle">logs · screenshots</text>
+      <rect class="d-box" x="160" y="38" width="120" height="54" rx="8"/><text class="d-t" x="220" y="62" text-anchor="middle">DRAIN3 + OCR</text><text class="d-s" x="220" y="79" text-anchor="middle">log templates</text>
+      <rect class="d-acc" x="312" y="38" width="130" height="54" rx="8"/><text class="d-t" x="377" y="62" text-anchor="middle">Dedupe anomalies</text><text class="d-s" x="377" y="79" text-anchor="middle">fix ①</text>
+      <rect class="d-box" x="474" y="38" width="110" height="54" rx="8"/><text class="d-t" x="529" y="62" text-anchor="middle">LLM analysis</text><text class="d-s" x="529" y="79" text-anchor="middle">once per pattern</text>
+      <rect class="d-acc" x="616" y="38" width="136" height="54" rx="8"/><text class="d-t" x="684" y="62" text-anchor="middle">Code agent</text><text class="d-s" x="684" y="79" text-anchor="middle">file memory · fix ②</text>
+      <path class="d-l" d="M128 65 L158 65" marker-end="url(#a2)"/><path class="d-l" d="M280 65 L310 65" marker-end="url(#a2)"/><path class="d-l" d="M442 65 L472 65" marker-end="url(#a2)"/><path class="d-l" d="M584 65 L614 65" marker-end="url(#a2)"/>
+    </svg>
+    </div>
+  </figure>
+  <h4>Two cost fixes</h4>
+  <ul>
+    <li><strong>① Deduplicate anomalies.</strong> Many transactions fail with the <em>same</em> anomalous log lines. I normalised each anomaly into a signature, so the LLM analyses each pattern once instead of once per transaction.</li>
+    <li><strong>② File-based tool memory.</strong> The code agent was pasting every earlier tool result back into its prompt, so the context (and the bill) grew with every step. Now each result is written to a file, and the agent gets search/read tools to pull back only what it needs.</li>
+  </ul>
+  <div class="metric"><div>Validated on 30 real tickets at $0.73/ticket</div><div>$2+ → ~$0.12 on the most expensive tickets after both fixes</div></div>
+  <div class="stack"><code>LangGraph</code><code>DRAIN3</code><code>RapidOCR</code><code>Qdrant</code><code>Langfuse</code><code>Azure UK South</code></div>
+</article>
+
+<!-- 3. FYP -->
+<article class="case">
+  <div class="case-head">
+    <div>
+      <h3>AIOps Copilot: autonomous incident triage</h3>
+      <p class="meta">Final-year project with TPS Worldwide · Sep 2025 – May 2026 · team of four</p>
+    </div>
+    <span class="pill award">Best External FYP Award</span>
+  </div>
+  <p>An event-driven LangGraph multi-agent system (log-mining, anomaly-detection and database agents) that finds and analyses ATM incident failures, plus a self-healing workflow that drafts and submits fix pull requests through GitHub Copilot. It was graded against real production tickets with an LLM-as-a-Judge rubric.</p>
+  <div class="metric"><div>99.4% faster RCA turnaround</div><div>99% lower compute cost per query</div><div>26 real tickets · avg 3.5/5 judge score</div></div>
+  <p class="meta" style="margin-top:12px">Showcased at ITCN Asia; pitched at the P@SHA ICT Awards.</p>
+</article>
+
+<!-- 4 + 5 side by side -->
+<div class="grid2">
+  <article class="case" style="margin-bottom:0">
+    <div class="case-head"><div><h3>CLARITY</h3><p class="meta">SemEval-2026 · published</p></div><span class="pill done">Paper</span></div>
+    <p style="margin-top:12px">Detecting when politicians evade a question. A multi-stage NLP pipeline in PyTorch: long-context ModernBERT fine-tuning, NLI classification, and Multiple Instance Learning to find the exact part of a long answer where the evasion happens.</p>
+    <div class="metric"><div>0.81 macro-F1</div></div>
+    <div class="actions"><a class="btn" href="https://aclanthology.org/2026.semeval-1.34/">Read the paper →</a><a class="btn" href="https://www.kaggle.com/code/basilkhan02/llama-focal-1">One of our experiment notebooks (Kaggle) →</a></div>
+  </article>
+  <article class="case" style="margin-bottom:0">
+    <div class="case-head"><div><h3>ProposalGuard</h3><p class="meta">Generative AI course project · team</p></div><span class="pill done">Open source</span></div>
+    <p style="margin-top:12px">Agentic RAG that drafts freelance proposals from your real past work and <em>refuses to hallucinate</em>. A 5-node LangGraph pipeline forces the generator to output structured claims, and a verifier checks each one against retrieved evidence. Output is blocked below a 0.6 grounding score, with human-in-the-loop review and a bias check before sending.</p>
+    <div class="stack"><code>LangGraph</code><code>ChromaDB</code><code>FastAPI</code><code>React</code><code>Azure Container Apps</code></div>
+    <div class="actions"><a class="btn" href="https://github.com/basil-ali-khan/ProposalGuard">View on GitHub →</a></div>
+  </article>
+</div>
+</section>
+
+<section id="more">
+<h2>More things I've built</h2>
+<div class="grid2">
+  <div class="mini">
+    <h3>Voice patient-registration agent</h3>
+    <p>A phone-callable voice agent (Vapi + GPT-4o) that collects patient details in any order, handles mid-sentence corrections, reads the record back, and saves only after you confirm. The FastAPI backend uses one validation layer for both voice and REST, with idempotent retries and 13 tests. Built as a time-boxed technical assessment.</p>
+    <div class="actions" style="margin-top:12px"><a href="https://github.com/basil-ali-khan/voice-ai-agent">GitHub →</a></div>
+  </div>
+  <div class="mini">
+    <div class="case-head" style="margin-bottom:6px"><h3 style="margin:0">Tadqiq: AI assistant for Shariah advisors</h3><span class="pill dev">Under evaluation</span></div>
+    <p>A contract-review assistant that helps Shariah scholars check contracts for compliance. Its answers are grounded in AAOIFI standards and classical Hanafi sources, a scholar always makes the final call, and it works in Arabic, Urdu and English. Access is for verified scholars only.</p>
+  </div>
+  <div class="mini">
+    <h3>Compliance LLM gateway</h3>
+    <p>A LiteLLM proxy that puts Azure OpenAI and self-hosted models behind one endpoint for the whole company, with Presidio PII masking, secret detection, per-model budget caps, rate limits and scoped MCP tool access, built for GDPR, PCI-DSS and the EU AI Act.</p>
+  </div>
+  <div class="mini">
+    <h3>Log management portal</h3>
+    <p>Lets teams onboard a new banking product's logs with automatic format detection, instead of code changes and CLI commands.</p>
+    <div class="metric"><div>half a day → under 2 minutes</div></div>
+  </div>
+  <div class="mini">
+    <h3>Workflow automation &amp; teaching</h3>
+    <p>n8n pipelines that route LLM output into Jira, Sheets and Teams, cutting manual hand-off work by up to 80%. I also designed and ran GenAI workshops for 100+ TPS employees and an n8n workshop at Covalent.</p>
+  </div>
+</div>
+</section>
+
+<section id="about" class="about">
+<h2>About</h2>
+<p>I'm <strong>Basil</strong>, an AI Engineer at <strong>TPS Worldwide</strong>, which builds payment infrastructure for banks. I studied Computer Science at <strong>Habib University</strong> (CGPA 3.83, minor in Philosophy) and graduated in May 2026.</p>
+<p>What I care about: agents that are <strong>cheap enough to run on every ticket</strong>, <strong>safe enough for a bank's compliance team</strong>, and <strong>honest when they don't know</strong>. Outside work I run a small apparel brand that ships to six countries, which taught me more about product and customers than any course.</p>
+<div class="links" style="margin-top:18px">
+  <a class="btn primary" href="mailto:khanbasil2002@gmail.com">Get in touch</a>
+  <a class="btn" href="resume.pdf">Résumé (PDF)</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Basil Ali Khan</span>
+    <span>Karachi, Pakistan · <a href="https://github.com/basil-ali-khan">github.com/basil-ali-khan</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
